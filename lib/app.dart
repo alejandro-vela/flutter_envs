@@ -5,10 +5,12 @@ class MyApp extends StatelessWidget {
     super.key,
     required this.showDebugBanner,
     required this.title,
+    this.subtitle,
   });
 
   final bool showDebugBanner;
   final String title;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -19,29 +21,29 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: MyHomePage(title: title),
+      home: MyHomePage(
+        title: title,
+        subtitle: subtitle,
+      ),
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+  const MyHomePage({
+    super.key,
+    required this.title,
+    this.subtitle,
+  });
 
   final String title;
+  final String? subtitle;
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,18 +55,12 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+            if (widget.subtitle != null) ...[
+              Text(widget.subtitle!),
+              const SizedBox(height: 12),
+            ],
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
   }

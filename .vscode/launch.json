@@ -8,7 +8,9 @@
             "program": "lib/main_qa.dart",
             "args": [
                 "--flavor",
-                "qa"
+                "qa",
+                "--dart-define-from-file",
+                "defines.qa.json"
             ]
         },
         {
@@ -18,7 +20,9 @@
             "program": "lib/main_pdn.dart",
             "args": [
                 "--flavor",
-                "pdn"
+                "pdn",
+                "--dart-define-from-file",
+                "defines.pdn.json"
             ]
         }
     ]
