@@ -1,22 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'app.dart';
-
-const String kAppTitle = String.fromEnvironment(
-  'APP_TITLE',
-  defaultValue: 'example PDN',
-);
-const String kApiUrl = String.fromEnvironment(
-  'API_URL',
-  defaultValue: 'https://api-pdn.example.com',
-);
+import 'env/env_pdn.dart';
 
 void main() {
   runApp(
     const MyApp(
       showDebugBanner: false,
-      title: kAppTitle,
-      subtitle: kApiUrl,
+      title: EnvPdn.appTitle,
+      subtitle: EnvPdn.apiUrl,
     ),
   );
 }
