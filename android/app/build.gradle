@@ -61,6 +61,18 @@ android {
             signingConfig signingConfigs.debug
         }
     }
+
+    flavorDimensions "env"
+    productFlavors {
+        qa {
+            dimension "env"
+            applicationId "com.example.flutter_env.qa"
+        }
+        pdn {
+            dimension "env"
+            applicationId "com.example.flutter_env.pdn"
+        }
+    }
 }
 
 flutter {

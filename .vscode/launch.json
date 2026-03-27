@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "flutter_env - QA",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_qa.dart",
+            "args": [
+                "--flavor",
+                "qa"
+            ]
+        },
+        {
+            "name": "flutter_env - PDN",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_pdn.dart",
+            "args": [
+                "--flavor",
+                "pdn"
+            ]
+        }
+    ]
+}
